@@ -112,7 +112,57 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
     }
 }
 
+.Section-web{
+    background-color: red;
+    width: 90%;
+    min-height: 90vh;
 
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: start;
+    align-items: start;
+    gap: 10px;
+    margin: auto;
+
+    padding: 50px;
+}
+
+.Section-pictures{
+    width: 100%;
+    background-color: blueviolet;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+
+
+    .Picture-work--intro{
+        background-color: green;
+
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+   .Picture-work--detail{
+
+        background-color: green;
+    }
+
+       .Picture-work--car{
+
+        background-color: green;
+    }
+
+       .Picture-work--tecn{
+
+        background-color: green;
+    }
+
+       .Picture-work--web{
+
+        background-color: green;
+    }
+
+}
 
 
 
