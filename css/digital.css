@@ -88,32 +88,31 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
 }
 
 
-.Introduction{
+.Introduction {
     width: 100%;
-
-
     display: flex;
     flex-flow: column nowrap;
     justify-content: start;
     align-items: start;
-    padding: 1.25rem 70rem 1.25rem 2.5rem;
-    margin: 50px auto;
+    padding: 1.25rem 50rem 1.25rem 2.5rem;
+    margin: 3.125rem auto;
     gap: 10px;
 
-    .Introduction-h4{
+    .Introduction-h4 {
+        text-transform: uppercase;
         font-size: 1.5vh;
         font-weight: 100;
     }
 
-    .Introduction-h2{
+    .Introduction-h2 {
         font-size: 10vh;
-        line-height: 80px;
+        line-height: 5rem;
         font-weight: 600;
     }
 }
 
-.Section-web{
-    background-color: red;
+.Section-web {
+
     width: 90%;
     min-height: 90vh;
 
@@ -123,62 +122,341 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
     align-items: start;
     gap: 10px;
     margin: auto;
+    padding: 3.125rem;
 
-    padding: 50px;
+    .Section-h2 {
+        font-size: 2vw;
+        font-weight: 600;
+        margin: 1.25rem;
+        padding: 1.25rem;
+        border: 2px solid rgb(60, 87, 60);
+        ;
+        border-radius: 3.125rem;
+    }
+
+    .Intro-h4 {
+        text-transform: uppercase;
+        font-size: 1.5vw;
+        font-weight: 100;
+        letter-spacing: 2px;
+    }
+
+    .Intro-h3 {
+        font-size: 3vw;
+        font-weight: 100;
+        letter-spacing: 2px;
+    }
+
+    .Section-pictures {
+
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        margin: 1.25rem auto;
+
+
+        .Picture-work--intro {
+            min-height: 60vh;
+            border-radius: .625rem;
+            background-image: url(../assets/WEB\ Renault.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .Picture-work--detail {
+            border-radius: .625rem;
+            background-image: url(../assets/WEB\ Renault.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+        }
+
+        .Picture-work--car {
+            border-radius: .625rem;
+            background-image: url(../assets/WEB\ Renault.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+        }
+
+        .Picture-work--tecn {
+            border-radius: .625rem;
+            background-image: url(../assets/WEB\ Renault.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+        }
+
+        .Picture-work--web {
+            border-radius: .625rem;
+            background-image: url(../assets/WEB\ Renault.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+        }
+
+    }
+
+
+
+    .Text {
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: start;
+        align-items: start;
+
+        .Text-p--intro {
+            width: 90%;
+            font-size: 2vh;
+            font-weight: 600;
+        }
+
+        .Text-p {
+            width: 90%;
+            font-size: 2vh;
+            font-weight: 100;
+        }
+
+
+        .Prop {
+            display: flex;
+            flex-flow: column nowrap;
+            justify-content: end;
+            align-items: end;
+            gap: 1.25rem;
+
+            .Prop-rol {
+                width: 30vw;
+                display: flex;
+                flex-flow: row nowrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px;
+                padding: .625rem;
+                border: 2px solid rgb(60, 87, 60);
+                border-radius: .25rem;
+
+                .Rol-h6 {
+                    font-size: 1vw;
+                    font-weight: 600;
+                }
+
+                .Rol-h6--prop {
+                    text-transform: uppercase;
+                    font-size: 0.75vw;
+                    font-weight: 100;
+                }
+            }
+
+            .Prop-year {
+                width: 30vw;
+                display: flex;
+                flex-flow: row nowrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px;
+                padding: .625rem;
+                border: 2px solid rgb(60, 87, 60);
+                border-radius: .25rem;
+
+                .Year-h6 {
+                    font-size: 1vw;
+                    font-weight: 600;
+                }
+
+                .Year-h6--prop {
+                    text-transform: uppercase;
+                    font-size: 0.75vw;
+                    font-weight: 100;
+                }
+            }
+
+        }
+    }
 }
 
-.Section-pictures{
-    width: 100%;
-    background-color: blueviolet;
 
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
+.Section-web--pixar {
+
+    width: 90%;
+    min-height: 90vh;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: start;
+    align-items: start;
+    gap: 10px;
+    margin: auto;
+    padding: 3.125rem;
 
 
-    .Picture-work--intro{
-        background-color: green;
-
-        grid-column: span 2;
-        grid-row: span 2;
-    }
-   .Picture-work--detail{
-
-        background-color: green;
-    }
-
-       .Picture-work--car{
-
-        background-color: green;
+    .Intro-h4 {
+        text-transform: uppercase;
+        font-size: 1.5vw;
+        font-weight: 100;
+        letter-spacing: 2px;
     }
 
-       .Picture-work--tecn{
-
-        background-color: green;
+    .Intro-h3 {
+        font-size: 3vw;
+        font-weight: 100;
+        letter-spacing: 2px;
     }
 
-       .Picture-work--web{
+    .Section-pictures {
 
-        background-color: green;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        margin: 1.25rem auto;
+
+
+        .Picture-work--intro {
+            border-radius: .625rem;
+            background-image: url(../assets/Pixar-grid.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+
+
+        }
+
+        .Picture-work--detail {
+            border-radius: .625rem;
+            background-image: url(../assets/Pixar-studio.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+        }
+
+        .Picture-work--car {
+            min-height: 60vh;
+            border-radius: .625rem;
+            background-image: url(../assets/WEB\ Pixar.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+
+            grid-column: span 2;
+            grid-row: span 2;
+
+        }
+
+        .Picture-work--tecn {
+            border-radius: .625rem;
+            background-image: url(../assets/Pixar-tech.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+        }
+
+        .Picture-work--web {
+            border-radius: .625rem;
+            background-image: url(../assets/Pixar-grid-career.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+        }
+
     }
 
+
+
+    .Text {
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: start;
+        align-items: start;
+
+        .Text-p--intro {
+            width: 90%;
+            font-size: 2vh;
+            font-weight: 600;
+        }
+
+        .Text-p {
+            width: 90%;
+            font-size: 2vh;
+            font-weight: 100;
+        }
+
+
+        .Prop {
+            display: flex;
+            flex-flow: column nowrap;
+            justify-content: end;
+            align-items: end;
+            gap: 1.25rem;
+
+            .Prop-rol {
+                width: 30vw;
+                display: flex;
+                flex-flow: row nowrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px;
+                padding: .625rem;
+                border: 2px solid rgb(60, 87, 60);
+                border-radius: .25rem;
+
+                .Rol-h6 {
+                    font-size: 1vw;
+                    font-weight: 600;
+                }
+
+                .Rol-h6--prop {
+                    text-transform: uppercase;
+                    font-size: 0.75vw;
+                    font-weight: 100;
+                }
+            }
+
+            .Prop-year {
+                width: 30vw;
+                display: flex;
+                flex-flow: row nowrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px;
+                padding: .625rem;
+                border: 2px solid rgb(60, 87, 60);
+                border-radius: .25rem;
+
+                .Year-h6 {
+                    font-size: 1vw;
+                    font-weight: 600;
+                }
+
+                .Year-h6--prop {
+                    text-transform: uppercase;
+                    font-size: 0.75vw;
+                    font-weight: 100;
+                }
+            }
+
+        }
+    }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* Después de las sections de diseño web, haría lo mismo pero
+para proyectos de UX/UI. Voy a seguir con otros htmls pero 
+completaré esta sección de UX/UI inventada más adelante*/
 
 
 
