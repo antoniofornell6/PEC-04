@@ -211,7 +211,7 @@ ya que el texto (los titulares .Work-h6) no termina de verse bien por el fondo d
                 position: relative;
             }
 
-            .Work-h6 {
+            .Work-h4 {
                 font-size: 2vw;
                 font-weight: 600;
             }
@@ -230,7 +230,7 @@ ya que el texto (los titulares .Work-h6) no termina de verse bien por el fondo d
                 align-items: center;
 
 
-                .Work-h6 {
+                .Work-h4 {
                     color: #ffffff;
                     font-size: 5vh;
                 }

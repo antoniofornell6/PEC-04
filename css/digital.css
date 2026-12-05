@@ -98,13 +98,13 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
     margin: 3.125rem auto;
     gap: 10px;
 
-    .Introduction-h4 {
+    .Introduction-h2 {
         text-transform: uppercase;
         font-size: 1.5vh;
         font-weight: 100;
     }
 
-    .Introduction-h2 {
+    .Introduction-h3 {
         font-size: 10vh;
         line-height: 5rem;
         font-weight: 600;
@@ -134,14 +134,14 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
         border-radius: 3.125rem;
     }
 
-    .Intro-h4 {
+    .Intro-h3 {
         text-transform: uppercase;
         font-size: 1.5vw;
         font-weight: 100;
         letter-spacing: 2px;
     }
 
-    .Intro-h3 {
+    .Intro-h4 {
         font-size: 3vw;
         font-weight: 100;
         letter-spacing: 2px;
