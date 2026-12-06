@@ -212,6 +212,8 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
         text-transform: uppercase;
         font-size: 1.5vh;
         font-weight: 100;
+        hyphens: none;
+
     }
 
     .Introduction-h3 {
@@ -245,7 +247,6 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
         margin: 1.25rem;
         padding: 1.25rem;
         border: 2px solid rgb(60, 87, 60);
-
         border-radius: 3.125rem;
     }
 
@@ -260,6 +261,8 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
         font-size: clamp(2rem, 4vw, 8rem);
         font-weight: 100;
         letter-spacing: 2px;
+        hyphens: none;
+
     }
 
     .Section-pictures {
@@ -370,14 +373,14 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
                 border: 2px solid rgb(60, 87, 60);
                 border-radius: .25rem;
 
-                .Rol-h6 {
-                    font-size: 1vw;
+                .Rol-h5 {
+                    font-size: clamp(1rem, 1vw, 5rem);
                     font-weight: 600;
                 }
 
-                .Rol-h6--prop {
+                .Rol-h5--prop {
                     text-transform: uppercase;
-                    font-size: 0.75vw;
+                    font-size: clamp(1rem, 0.75vw, 5rem);
                     font-weight: 100;
                 }
             }
@@ -394,13 +397,13 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
                 border-radius: .25rem;
 
                 .Year-h5 {
-                    font-size: 1vw;
+                    font-size: clamp(1rem, 1vw, 5rem);
                     font-weight: 600;
                 }
 
                 .Year-h5--prop {
                     text-transform: uppercase;
-                    font-size: 0.75vw;
+                    font-size: clamp(1rem, 0.75vw, 5rem);
                     font-weight: 100;
                 }
             }
@@ -435,6 +438,7 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
         font-size: clamp(2rem, 4vw, 8rem);
         font-weight: 100;
         letter-spacing: 2px;
+        hyphens: none;
     }
 
     .Section-pictures {
@@ -503,6 +507,7 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
 
 
     .Text {
+
         display: flex;
         flex-flow: row nowrap;
         justify-content: start;
@@ -542,22 +547,26 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
                 flex-flow: row nowrap;
                 justify-content: space-between;
                 align-items: center;
-                gap: 20px;
+                gap: 1.25rem;
                 padding: .625rem;
                 border: 2px solid rgb(60, 87, 60);
                 border-radius: .25rem;
 
                 .Rol-h6 {
-                    font-size: 1vw;
+                    font-size: clamp(1rem, 1.5vw, 5rem);
                     font-weight: 600;
                 }
 
                 .Rol-h6--prop {
                     text-transform: uppercase;
-                    font-size: 0.75vw;
+                    font-size: clamp(1rem, 0.75vw, 5rem);
                     font-weight: 100;
+                    hyphens: none;
                 }
 
+                @media (max-width:1000px) {
+                    width: 100%;
+                }
             }
 
             .Prop-year {
@@ -572,17 +581,29 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
                 border-radius: .25rem;
 
                 .Year-h6 {
-                    font-size: 1vw;
+                    font-size: clamp(1rem, 1.5vw, 5rem);
                     font-weight: 600;
+
                 }
 
                 .Year-h6--prop {
                     text-transform: uppercase;
-                    font-size: 0.75vw;
+                    font-size: clamp(1rem, 0.75vw, 5rem);
                     font-weight: 100;
+                }
+
+                @media (max-width:1000px) {
+                    width: 100%;
                 }
             }
 
+            @media (max-width:1000px) {
+                margin: .625rem 0px 0px 0px;
+            }
+        }
+
+        @media (max-width:1000px) {
+            flex-flow: column nowrap;
         }
     }
 }
@@ -603,6 +624,10 @@ completaré esta sección de UX/UI inventada más adelante*/
     margin: auto;
     padding: 1.25rem;
 
+    .Footer-h5 {
+        font-size: clamp(0.8rem, 0.5vw, 5rem);
+        hyphens: none;
+    }
 
     .Footer-ul {
         display: flex;
@@ -616,5 +641,9 @@ completaré esta sección de UX/UI inventada más adelante*/
             max-width: 1.5rem;
             object-fit: contain;
         }
+        
+    }
+    @media(max-width:1000px) {
+        width: 90%;
     }
 }

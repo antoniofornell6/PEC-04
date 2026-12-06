@@ -162,8 +162,6 @@ body {
 una vez se scrollea hacia abajo, el header se acorte y desaparezca, pero cuando hagas scroll hacia arriba, vuelva a aparercer en pequeño para desplegarse.
 Solo se vería desplegado si estás en el inicio inicio de esta web*/
 
-/* Por otro lado, querría que hubiera una linea por debajo del Header, entre el header y la primera seccion del main..
-la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre todo, eso o añadir un pequeño div/bloque que haga de linea*/
 .Header {
     width: 100%;
     background-color: #ffffff;
@@ -174,6 +172,9 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
     justify-content: space-between;
     align-items: center;
     padding: 1.25rem;
+
+    position: relative;
+    z-index: 2;
 
     .Header-h1 {
         text-transform: uppercase;
@@ -193,11 +194,90 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
     }
 }
 
+.Header-button {
+    display: none;
+}
+
+.Header-span {
+    padding: .2rem 1rem .2rem .2rem;
+}
+
+.Header-span--open {
+    display: block;
+}
+
+
+.Header-span--close {
+    display: none;
+
+}
+
+.Header-button.isOpen .Header-span--open {
+    display: none;
+}
+
+.Header-button.isOpen .Header-span--close {
+    display: block;
+}
+
+
+
 @media (max-width: 53.125rem) {
     .Header-nav {
         display: none;
     }
+
+    .Header-button {
+        display: block;
+    }
 }
+
+.MenuOverlay {
+    width: 100%;
+    height: 300px;
+    background-color: rgb(60, 87, 60);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+
+
+    transform: translateY(-100%);
+    transition: all .5s ease;
+
+    .Header-nav--overlay {
+
+        
+        .Header-ul {
+            display: flex;
+            flex-flow: column nowrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 100px auto;
+            gap: 1.875rem;
+
+
+            .Header-a{
+                color: #ffffff;
+        font-size: clamp(1.2rem, 1vw, 5rem);
+            }
+        }
+    }
+
+}
+
+
+
+.MenuOverlay.isVisible {
+    transform: translateY(0%);
+}
+
+
+
+
+
+
 
 
 
@@ -263,7 +343,7 @@ que van desapareciendo hasta quedarse la que tengo puesta actual */
     margin: 3rem;
 
     .Text-p {
-        font-size: clamp(2rem, 3vw, 5rem);
+        font-size: clamp(1.5rem, 3vw, 5rem);
         font-weight: 600;
         hyphens: none;
     }
@@ -278,9 +358,9 @@ ya que el texto (los titulares .Work-h6) no termina de verse bien por el fondo d
     flex-flow: column nowrap;
     justify-content: center;
     align-items: center;
-    gap: 20px;
-    margin: 20px auto;
-    padding: 20px;
+    gap: 1.25rem;
+    margin: 1.25rem auto;
+    padding: 1.25rem;
 
     background-repeat: no-repeat;
     background-size: cover;
@@ -298,7 +378,8 @@ ya que el texto (los titulares .Work-h6) no termina de verse bien por el fondo d
         width: 90%;
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        gap: .625rem;
+        z-index: 0;
 
         .Section-li--work {
             background-color: #ffffff;
@@ -542,21 +623,27 @@ ya que el texto (los titulares .Work-h6) no termina de verse bien por el fondo d
     margin: auto;
     padding: 1.25rem;
 
+    .Footer-h5 {
+        font-size: clamp(0.8rem, 0.5vw, 5rem);
+        hyphens: none;
+    }
 
     .Footer-ul {
-
-
         display: flex;
         flex-flow: row nowrap;
         justify-content: space-between;
         align-items: center;
         gap: 1.25rem;
 
-
         .Socials-img {
             min-width: 1.5rem;
             max-width: 1.5rem;
             object-fit: contain;
         }
+
+    }
+
+    @media(max-width:1000px) {
+        width: 90%;
     }
 }
