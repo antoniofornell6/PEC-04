@@ -1,40 +1,60 @@
-* {
+:root {
+    font-size: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+    scroll-behavior: smooth;
+    background-color: #fff4ed;
+
+}
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     border: 0;
     box-sizing: border-box;
+    vertical-align: baseline;
 }
 
-:root {
-    background-color: #fff4ed;
-    font-size: 100%;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    scroll-behavior: smooth;
+*::before,
+*::after {
+    display: block;
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
+img,
+picture,
+video,
+iframe,
+figure,
+canvas {
+    max-width: 100%;
+    display: block;
+    width: 100%;
+    height: initial;
+    object-fit: cover;
+    object-position: center center;
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
     display: block;
+    text-decoration: none;
+    color: inherit;
+    font: inherit;
 }
 
 p a {
-    color: inherit;
-    text-decoration: none;
     display: inline;
 }
 
-img {
-    width: 100%;
-    display: block;
+li,
+menu,
+summary {
+    list-style-type: none;
 }
 
-li {
-    list-style: none;
+ol {
+    counter-reset: revert;
 }
 
 h1,
@@ -44,9 +64,94 @@ h4,
 h5,
 h6,
 p,
-a {
+span,
+a,
+strong,
+blockquote,
+i,
+b,
+u,
+em,
+pre,
+code,
+mark,
+del {
     font: inherit;
+    line-height: 1em;
+    text-decoration: none;
     color: inherit;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+}
+
+mark {
+    background-color: transparent;
+}
+
+blockquote::before,
+blockquote::after,
+q::before,
+q::after {
+    content: none;
+}
+
+form,
+input,
+textarea,
+select,
+button,
+label {
+    font: inherit;
+    hyphens: auto;
+    background-color: transparent;
+    color: inherit;
+    display: block;
+    appearance: none;
+}
+
+fieldset {
+    border: none;
+}
+
+::placeholder {
+    color: unset;
+}
+
+button,
+label {
+    cursor: pointer;
+}
+
+table,
+tr,
+td,
+th,
+tbody,
+thead,
+tfoot {
+    border-collapse: collapse;
+    border-spacing: 0;
+    font: inherit;
+}
+
+svg {
+    width: 100%;
+    height: initial;
+    display: block;
+    fill: currentColor;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5em;
+    color: inherit;
+    hyphens: auto;
+    font-smooth: always;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    font-family: "Rubik", sans-serif;
+
 }
 
 
@@ -61,18 +166,18 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
 .Header {
     width: 100%;
     background-color: #ffffff;
-    border: solid 2px #ffdbc1;
+    border-bottom: solid 2px #ffdbc1;
 
     display: flex;
     flex-flow: row nowrap;
     justify-content: space-between;
     align-items: center;
-    padding: 20px;
+    padding: 1.25rem;
 
     .Header-h1 {
         text-transform: uppercase;
         font-size: 100%;
-        font-weight: 100;
+        font-weight: 400;
         letter-spacing: 2px;
     }
 
@@ -82,20 +187,25 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
             flex-flow: row nowrap;
             justify-content: space-between;
             align-items: center;
-            gap: 30px;
+            gap: 1.875rem;
         }
     }
 }
 
+@media (max-width: 53.125rem) {
+    .Header-nav {
+        display: none;
+    }
+}
 
 .Introduction {
-    width: 100%;
+    width: 60%;
     display: flex;
     flex-flow: column nowrap;
     justify-content: start;
     align-items: start;
-    padding: 1.25rem 50rem 1.25rem 2.5rem;
-    margin: 3.125rem auto;
+    /*padding: 1.25rem 50rem 1.25rem 2.5rem;*/
+    margin: 3rem;
     gap: 10px;
 
     .Introduction-h2 {
@@ -105,9 +215,14 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
     }
 
     .Introduction-h3 {
-        font-size: 10vh;
-        line-height: 5rem;
+        font-size: clamp(2rem, 7vw, 300px);
         font-weight: 600;
+        hyphens: none
+    }
+
+    .Intro-p {
+        font-size: clamp(1rem, 2vw, 5rem);
+        hyphens: none
     }
 }
 
@@ -125,36 +240,34 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
     padding: 3.125rem;
 
     .Section-h2 {
-        font-size: 2vw;
+        font-size: clamp(1.5rem, 2vw, 5rem);
         font-weight: 600;
         margin: 1.25rem;
         padding: 1.25rem;
         border: 2px solid rgb(60, 87, 60);
-        ;
+
         border-radius: 3.125rem;
     }
 
     .Intro-h3 {
         text-transform: uppercase;
-        font-size: 1.5vw;
+        font-size: clamp(1rem, 1.5vw, 5rem);
         font-weight: 100;
         letter-spacing: 2px;
     }
 
     .Intro-h4 {
-        font-size: 3vw;
+        font-size: clamp(2rem, 4vw, 8rem);
         font-weight: 100;
         letter-spacing: 2px;
     }
 
     .Section-pictures {
-
         width: 100%;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 1.25rem;
         margin: 1.25rem auto;
-
 
         .Picture-work--intro {
             min-height: 60vh;
@@ -164,12 +277,12 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
             background-size: cover;
             background-position: center;
             background-attachment: scroll;
-
             grid-column: span 2;
             grid-row: span 2;
         }
 
         .Picture-work--detail {
+            min-height: 35vh;
             border-radius: .625rem;
             background-image: url(../assets/WEB\ Renault.png);
             background-repeat: no-repeat;
@@ -179,6 +292,7 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
         }
 
         .Picture-work--car {
+            min-height: 35vh;
             border-radius: .625rem;
             background-image: url(../assets/WEB\ Renault.png);
             background-repeat: no-repeat;
@@ -188,6 +302,7 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
         }
 
         .Picture-work--tecn {
+            min-height: 35vh;
             border-radius: .625rem;
             background-image: url(../assets/WEB\ Renault.png);
             background-repeat: no-repeat;
@@ -197,6 +312,7 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
         }
 
         .Picture-work--web {
+            min-height: 35vh;
             border-radius: .625rem;
             background-image: url(../assets/WEB\ Renault.png);
             background-repeat: no-repeat;
@@ -204,8 +320,8 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
             background-position: center;
             background-attachment: scroll;
         }
-
     }
+
 
 
 
@@ -215,16 +331,24 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
         justify-content: start;
         align-items: start;
 
+        .Text-intro {
+            display: flex;
+            flex-flow: column nowrap;
+            gap: .625rem;
+        }
+
         .Text-p--intro {
             width: 90%;
-            font-size: 2vh;
+            font-size: clamp(1.5rem, 2vw, 5rem);
             font-weight: 600;
+            hyphens: none
         }
 
         .Text-p {
             width: 90%;
-            font-size: 2vh;
+            font-size: clamp(1.5rem, 2vw, 5rem);
             font-weight: 100;
+            hyphens: none
         }
 
 
@@ -269,12 +393,12 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
                 border: 2px solid rgb(60, 87, 60);
                 border-radius: .25rem;
 
-                .Year-h6 {
+                .Year-h5 {
                     font-size: 1vw;
                     font-weight: 600;
                 }
 
-                .Year-h6--prop {
+                .Year-h5--prop {
                     text-transform: uppercase;
                     font-size: 0.75vw;
                     font-weight: 100;
@@ -300,15 +424,15 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
     padding: 3.125rem;
 
 
-    .Intro-h4 {
+    .Intro-h5 {
         text-transform: uppercase;
-        font-size: 1.5vw;
+        font-size: clamp(1rem, 1.5vw, 5rem);
         font-weight: 100;
         letter-spacing: 2px;
     }
 
-    .Intro-h3 {
-        font-size: 3vw;
+    .Intro-h6 {
+        font-size: clamp(2rem, 4vw, 8rem);
         font-weight: 100;
         letter-spacing: 2px;
     }
@@ -384,16 +508,24 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
         justify-content: start;
         align-items: start;
 
+        .Text-intro {
+            display: flex;
+            flex-flow: column nowrap;
+            gap: .625rem;
+        }
+
         .Text-p--intro {
             width: 90%;
-            font-size: 2vh;
+            font-size: clamp(1.5rem, 2vw, 5rem);
             font-weight: 600;
+            hyphens: none
         }
 
         .Text-p {
             width: 90%;
-            font-size: 2vh;
+            font-size: clamp(1.5rem, 2vw, 5rem);
             font-weight: 100;
+            hyphens: none
         }
 
 
@@ -425,6 +557,7 @@ la única manera que se me ha ocurrido es añadiendo un border, pero lo recubre 
                     font-size: 0.75vw;
                     font-weight: 100;
                 }
+
             }
 
             .Prop-year {
@@ -472,18 +605,15 @@ completaré esta sección de UX/UI inventada más adelante*/
 
 
     .Footer-ul {
-
-
         display: flex;
         flex-flow: row nowrap;
         justify-content: space-between;
         align-items: center;
         gap: 1.25rem;
 
-
         .Socials-img {
-            width: 1.5rem;
-            height: 1.5rem;
+            min-width: 1.5rem;
+            max-width: 1.5rem;
             object-fit: contain;
         }
     }
