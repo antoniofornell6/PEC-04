@@ -190,6 +190,14 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
             justify-content: space-between;
             align-items: center;
             gap: 1.875rem;
+
+            .Header-a {
+                font-weight: 400;
+            }
+
+            .Header-a.isActive {
+                font-weight: 500;
+            }
         }
     }
 }
@@ -288,9 +296,9 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
     gap: 1.25rem;
     padding: 6.25rem;
 
-@media (max-width:700px){
-    padding: 3rem;
-}
+    @media (max-width:700px) {
+        padding: 3rem;
+    }
 
     .Introduction-h2 {
         max-width: 100%;

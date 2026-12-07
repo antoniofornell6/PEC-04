@@ -189,6 +189,14 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
             justify-content: space-between;
             align-items: center;
             gap: 1.875rem;
+
+            .Header-a {
+                font-weight: 400;
+            }
+
+            .Header-a.isActive {
+                font-weight: 500;
+            }
         }
     }
 }
@@ -349,69 +357,299 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
         margin: 1.25rem auto;
 
         .Picture-work--intro {
+            width: 100%;
             min-height: 60vh;
             border-radius: .625rem;
-            background-image: url(../assets/web-renault.png);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
+            overflow: hidden;
             grid-column: span 2;
             grid-row: span 2;
 
-            @media (max-width:1000px) {
+            @media (max-width:1300px) {
                 grid-column: span 1;
                 grid-row: span 1;
                 min-height: 35vh;
             }
+
+            .Section-img--intro {
+                width: 100%;
+                height: 100%;
+                transition: all .5s ease;
+            }
         }
+
+        .Picture-work--intro:hover .Section-img--intro {
+            scale: 1.5;
+        }
+
 
         .Picture-work--detail {
+            width: 100%;
             min-height: 35vh;
             border-radius: .625rem;
-            background-image: url(../assets/web-renault.png);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
+            overflow: hidden;
+
+
+            .Section-img--detail {
+                width: 100%;
+                height: 100%;
+                transition: all .5s ease;
+            }
         }
 
+        .Picture-work--detail:hover .Section-img--detail {
+            scale: 1.5;
+        }
+
+
         .Picture-work--car {
+            width: 100%;
             min-height: 35vh;
             border-radius: .625rem;
-            background-image: url(../assets/web-renault.png);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
+            overflow: hidden;
+
+
+            .Section-img--car {
+                width: 100%;
+                height: 100%;
+                transition: all .5s ease;
+            }
+        }
+
+        .Picture-work--car:hover .Section-img--car {
+            scale: 1.5;
         }
 
         .Picture-work--tecn {
+            width: 100%;
             min-height: 35vh;
             border-radius: .625rem;
-            background-image: url(../assets/web-renault.png);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
+            overflow: hidden;
+
+
+            .Section-img--tecn {
+                width: 100%;
+                height: 100%;
+                transition: all .5s ease;
+            }
+        }
+
+        .Picture-work--tecn:hover .Section-img--tecn {
+            scale: 1.5;
         }
 
         .Picture-work--web {
+            width: 100%;
             min-height: 35vh;
             border-radius: .625rem;
-            background-image: url(../assets/web-renault.png);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
+            overflow: hidden;
+
+
+            .Section-img--web {
+                width: 100%;
+                height: 100%;
+                transition: all .5s ease;
+            }
         }
 
-        @media (max-width:1000px) {
+        .Picture-work--web:hover .Section-img--web {
+            scale: 1.5;
+        }
+
+        @media (max-width:1300px) {
             grid-template-columns: 1fr;
         }
     }
 
+    .Lightbox-intro {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(60, 87, 60, 0.5);
+        backdrop-filter: blur(2rem);
 
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all .5s ease;
+    }
+
+    .Lightbox-intro.isVisible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .Lightbox-button--intro {
+        background-color: #ffdbc1;
+        padding: 1rem 2rem;
+        border-radius: .6rem;
+    }
+
+    .Lightbox-img--intro {
+        width: 90%;
+        max-width: 1000px;
+    }
+
+
+    .Lightbox-detail {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(60, 87, 60, 0.5);
+        backdrop-filter: blur(2rem);
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all .5s ease;
+    }
+
+    .Lightbox-detail.isVisible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .Lightbox-button--detail {
+        background-color: #ffdbc1;
+        padding: 1rem 2rem;
+        border-radius: .6rem;
+    }
+
+    .Lightbox-img--detail {
+        width: 90%;
+        max-width: 1000px;
+    }
+
+
+
+
+    .Lightbox-car {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(60, 87, 60, 0.5);
+        backdrop-filter: blur(2rem);
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all .5s ease;
+    }
+
+    .Lightbox-car.isVisible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .Lightbox-button--car {
+        background-color: #ffdbc1;
+        padding: 1rem 2rem;
+        border-radius: .6rem;
+    }
+
+    .Lightbox-img--car {
+        width: 90%;
+        max-width: 1000px;
+    }
+
+
+    .Lightbox-tecn {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(60, 87, 60, 0.5);
+        backdrop-filter: blur(2rem);
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all .5s ease;
+    }
+
+    .Lightbox-tecn.isVisible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .Lightbox-button--tecn {
+        background-color: #ffdbc1;
+        padding: 1rem 2rem;
+        border-radius: .6rem;
+    }
+
+    .Lightbox-img--tecn {
+        width: 90%;
+        max-width: 1000px;
+    }
+
+
+    .Lightbox-web {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(60, 87, 60, 0.5);
+        backdrop-filter: blur(2rem);
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all .5s ease;
+    }
+
+    .Lightbox-web.isVisible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .Lightbox-button--web {
+        background-color: #ffdbc1;
+        padding: 1rem 2rem;
+        border-radius: .6rem;
+    }
+
+    .Lightbox-img--web {
+        width: 90%;
+        max-width: 1000px;
+    }
 
 
     .Text {
@@ -547,83 +785,335 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
     }
 
     .Section-pictures {
-
         width: 100%;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 1.25rem;
         margin: 1.25rem auto;
 
-        @media (max-width:1000px) {
-            grid-template-columns: 1fr;
-        }
-
-
-        .Picture-work--intro {
-            min-height: 35vh;
-            border-radius: .625rem;
-            background-image: url(../assets/Pixar-grid.png);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
-
-
-        }
-
-        .Picture-work--detail {
-            min-height: 35vh;
-            border-radius: .625rem;
-            background-image: url(../assets/Pixar-studio.png);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
-        }
-
-        .Picture-work--car {
-
+        .Picture-work--pixar {
+            width: 100%;
             min-height: 60vh;
             border-radius: .625rem;
-            background-image: url(../assets/web-pixar.png);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
-
+            overflow: hidden;
             grid-column: span 2;
             grid-row: span 2;
 
-            @media (max-width:1000px) {
+            @media (max-width:1300px) {
                 grid-column: span 1;
                 grid-row: span 1;
                 min-height: 35vh;
             }
 
+            .Section-img--pixar {
+                width: 100%;
+                height: 100%;
+                transition: all .5s ease;
+            }
         }
 
-        .Picture-work--tecn {
+        .Picture-work--pixar:hover .Section-img--pixar {
+            scale: 1.5;
+        }
+
+
+        .Picture-work--grid {
+            width: 100%;
             min-height: 35vh;
             border-radius: .625rem;
-            background-image: url(../assets/Pixar-tech.png);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
+            overflow: hidden;
+
+
+            .Section-img--grid {
+                width: 100%;
+                height: 100%;
+                transition: all .5s ease;
+            }
         }
 
-        .Picture-work--web {
+        .Picture-work--grid:hover .Section-img--grid {
+            scale: 1.5;
+        }
+
+
+        .Picture-work--studio {
+            width: 100%;
             min-height: 35vh;
             border-radius: .625rem;
-            background-image: url(../assets/Pixar-grid-career.png);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
+            overflow: hidden;
+
+
+            .Section-img--studio {
+                width: 100%;
+                height: 100%;
+                transition: all .5s ease;
+            }
         }
 
+        .Picture-work--studio:hover .Section-img--studio {
+            scale: 1.5;
+        }
 
+        .Picture-work--tecno {
+            width: 100%;
+            min-height: 35vh;
+            border-radius: .625rem;
+            overflow: hidden;
+
+
+            .Section-img--tecno {
+                width: 100%;
+                height: 100%;
+                transition: all .5s ease;
+            }
+        }
+
+        .Picture-work--tecno:hover .Section-img--tecno {
+            scale: 1.5;
+        }
+
+        .Picture-work--career {
+            width: 100%;
+            min-height: 35vh;
+            border-radius: .625rem;
+            overflow: hidden;
+
+
+            .Section-img--career {
+                width: 100%;
+                height: 100%;
+                transition: all .5s ease;
+            }
+        }
+
+        .Picture-work--career:hover .Section-img--career {
+            scale: 1.5;
+        }
+
+        @media (max-width:1300px) {
+            grid-template-columns: 1fr;
+        }
     }
+
+
+
+
+
+
+
+
+
+
+    .Lightbox-grid {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(60, 87, 60, 0.5);
+        backdrop-filter: blur(2rem);
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all .5s ease;
+    }
+
+    .Lightbox-grid.isVisible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .Lightbox-button--grid {
+        background-color: #ffdbc1;
+        padding: 1rem 2rem;
+        border-radius: .6rem;
+    }
+
+    .Lightbox-img--grid {
+        width: 90%;
+        max-width: 1000px;
+    }
+
+
+    .Lightbox-studio {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(60, 87, 60, 0.5);
+        backdrop-filter: blur(2rem);
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all .5s ease;
+    }
+
+    .Lightbox-studio.isVisible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .Lightbox-button--studio {
+        background-color: #ffdbc1;
+        padding: 1rem 2rem;
+        border-radius: .6rem;
+    }
+
+    .Lightbox-img--studio {
+        width: 90%;
+        max-width: 1000px;
+    }
+
+
+
+
+    .Lightbox-pixar {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(60, 87, 60, 0.5);
+        backdrop-filter: blur(2rem);
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all .5s ease;
+    }
+
+    .Lightbox-pixar.isVisible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .Lightbox-button--pixar {
+        background-color: #ffdbc1;
+        padding: 1rem 2rem;
+        border-radius: .6rem;
+    }
+
+    .Lightbox-img--pixar {
+        width: 90%;
+        max-width: 1000px;
+    }
+
+
+    .Lightbox-tecno {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(60, 87, 60, 0.5);
+        backdrop-filter: blur(2rem);
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all .5s ease;
+    }
+
+    .Lightbox-tecno.isVisible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .Lightbox-button--tecno {
+        background-color: #ffdbc1;
+        padding: 1rem 2rem;
+        border-radius: .6rem;
+    }
+
+    .Lightbox-img--tecno {
+        width: 90%;
+        max-width: 1000px;
+    }
+
+
+    .Lightbox-career {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(60, 87, 60, 0.5);
+        backdrop-filter: blur(2rem);
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all .5s ease;
+    }
+
+    .Lightbox-career.isVisible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .Lightbox-button--career {
+        background-color: #ffdbc1;
+        padding: 1rem 2rem;
+        border-radius: .6rem;
+    }
+
+    .Lightbox-img--career {
+        width: 90%;
+        max-width: 1000px;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
