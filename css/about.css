@@ -1,40 +1,60 @@
-* {
+:root {
+    font-size: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+    scroll-behavior: smooth;
+    background-color: #fff4ed;
+
+}
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     border: 0;
     box-sizing: border-box;
+    vertical-align: baseline;
 }
 
-:root {
-    background-color: #fff4ed;
-    font-size: 100%;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    scroll-behavior: smooth;
+*::before,
+*::after {
+    display: block;
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
+img,
+picture,
+video,
+iframe,
+figure,
+canvas {
+    max-width: 100%;
+    display: block;
+    width: 100%;
+    height: initial;
+    object-fit: cover;
+    object-position: center center;
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
     display: block;
+    text-decoration: none;
+    color: inherit;
+    font: inherit;
 }
 
 p a {
-    color: inherit;
-    text-decoration: none;
     display: inline;
 }
 
-img {
-    width: 100%;
-    display: block;
+li,
+menu,
+summary {
+    list-style-type: none;
 }
 
-li {
-    list-style: none;
+ol {
+    counter-reset: revert;
 }
 
 h1,
@@ -44,19 +64,107 @@ h4,
 h5,
 h6,
 p,
-a {
+span,
+a,
+strong,
+blockquote,
+i,
+b,
+u,
+em,
+pre,
+code,
+mark,
+del {
     font: inherit;
+    line-height: 1em;
+    text-decoration: none;
     color: inherit;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+}
+
+mark {
+    background-color: transparent;
+}
+
+blockquote::before,
+blockquote::after,
+q::before,
+q::after {
+    content: none;
+}
+
+form,
+input,
+textarea,
+select,
+button,
+label {
+    font: inherit;
+    hyphens: auto;
+    background-color: transparent;
+    color: inherit;
+    display: block;
+    appearance: none;
+}
+
+fieldset {
+    border: none;
+}
+
+::placeholder {
+    color: unset;
+}
+
+button,
+label {
+    cursor: pointer;
+}
+
+table,
+tr,
+td,
+th,
+tbody,
+thead,
+tfoot {
+    border-collapse: collapse;
+    border-spacing: 0;
+    font: inherit;
+}
+
+svg {
+    width: 100%;
+    height: initial;
+    display: block;
+    fill: currentColor;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5em;
+    color: inherit;
+    hyphens: auto;
+    font-smooth: always;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    font-family: "Rubik", sans-serif;
+
 }
 
 
 
 
+/* Es posible que añada más adelante un position fixed o algo por el estilo para que,
+una vez se scrollea hacia abajo, el header se acorte y desaparezca, pero cuando hagas scroll hacia arriba, vuelva a aparercer en pequeño para desplegarse.
+Solo se vería desplegado si estás en el inicio inicio de esta web*/
 
 .Header {
     width: 100%;
     background-color: #ffffff;
-    border: solid 2px #ffdbc1;
+    border-bottom: solid 2px #ffdbc1;
 
     display: flex;
     flex-flow: row nowrap;
@@ -64,10 +172,13 @@ a {
     align-items: center;
     padding: 1.25rem;
 
+    position: relative;
+    z-index: 2;
+
     .Header-h1 {
         text-transform: uppercase;
         font-size: 100%;
-        font-weight: 100;
+        font-weight: 400;
         letter-spacing: 2px;
     }
 
@@ -82,32 +193,117 @@ a {
     }
 }
 
+.Header-button {
+    display: none;
+}
+
+.Header-span {
+    padding: .2rem 1rem .2rem .2rem;
+}
+
+.Header-span--open {
+    display: block;
+}
+
+
+.Header-span--close {
+    display: none;
+
+}
+
+.Header-button.isOpen .Header-span--open {
+    display: none;
+}
+
+.Header-button.isOpen .Header-span--close {
+    display: block;
+}
+
+
+
+@media (max-width: 53.125rem) {
+    .Header-nav {
+        display: none;
+    }
+
+    .Header-button {
+        display: block;
+    }
+}
+
+.MenuOverlay {
+    width: 100%;
+    height: 300px;
+    background-color: rgb(60, 87, 60);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+
+
+    transform: translateY(-100%);
+    transition: all .5s ease;
+
+    .Header-nav--overlay {
+
+
+        .Header-ul {
+            display: flex;
+            flex-flow: column nowrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 100px auto;
+            gap: 1.875rem;
+
+
+            .Header-a {
+                color: #ffffff;
+                font-size: clamp(1.2rem, 1vw, 5rem);
+            }
+        }
+    }
+
+}
+
+
+
+.MenuOverlay.isVisible {
+    transform: translateY(0%);
+}
+
 
 
 .Introduction {
-    width: 100%;
+    width: 80%;
     display: flex;
     flex-flow: column nowrap;
     justify-content: start;
     align-items: start;
-    padding: 1.25rem 10rem 1.25rem 2.5rem;
-    margin: 3.125rem auto;
+    margin: 3rem;
     gap: 10px;
 
     .Introduction-h2 {
         text-transform: uppercase;
         font-size: 1.5vh;
         font-weight: 100;
+        hyphens: none;
     }
 
     .Introduction-h3 {
-        font-size: 10vh;
+        font-size: clamp(2rem, 7vw, 300px);
         font-weight: 600;
+        hyphens: none
     }
 
     .Intro-span {
         color: rgb(60, 87, 60);
         font-style: italic;
+    }
+
+        .Intro-p {
+        font-size: clamp(1rem, 2vw, 5rem);
+        hyphens: none
     }
 }
 
@@ -296,21 +492,27 @@ a {
     margin: auto;
     padding: 1.25rem;
 
+    .Footer-h5 {
+        font-size: clamp(0.8rem, 0.5vw, 5rem);
+        hyphens: none;
+    }
 
     .Footer-ul {
-
-
         display: flex;
         flex-flow: row nowrap;
         justify-content: space-between;
         align-items: center;
         gap: 1.25rem;
 
-
         .Socials-img {
-            width: 1.5rem;
-            height: 1.5rem;
+            min-width: 1.5rem;
+            max-width: 1.5rem;
             object-fit: contain;
         }
+
+    }
+
+    @media(max-width:1000px) {
+        width: 90%;
     }
 }
