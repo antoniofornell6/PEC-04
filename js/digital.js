@@ -11,9 +11,9 @@ headerButton.addEventListener(`click`, (e) => {
     headerButton.classList.toggle(`isOpen`)
 })
 
-const headerLinks = document.querySelectorAll('.Header-a')
+const headerA = document.querySelectorAll('.Header-a')
 
-headerLinks.forEach((valor) => {
+headerA.forEach((valor) => {
     valor.addEventListener('mouseover', () => {
         valor.classList.add('isActive')
     })

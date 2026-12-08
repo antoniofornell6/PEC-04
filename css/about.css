@@ -189,6 +189,14 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
             justify-content: space-between;
             align-items: center;
             gap: 1.875rem;
+
+            .Header-a {
+                font-weight: 400;
+            }
+
+            .Header-a.isActive {
+                font-weight: 500;
+            }
         }
     }
 }
@@ -301,7 +309,7 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
         font-style: italic;
     }
 
-        .Intro-p {
+    .Intro-p {
         font-size: clamp(1rem, 2vw, 5rem);
         hyphens: none
     }
@@ -309,7 +317,7 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
 
 
 .Profile-section {
-    width: 90vw;
+    width: 100%;
     display: flex;
     flex-flow: row nowrap;
     justify-content: center;
@@ -318,21 +326,19 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
     padding: 3.125rem;
 
     .Profile {
+        width: 100%;
         display: flex;
         flex-flow: column nowrap;
         justify-content: start;
         align-items: start;
         gap: 1.25rem;
 
-        .Profile-picture {
-            width: 50vh;
+        .Profile-img {
+            width: 100%;
             min-height: 60vh;
+            object-fit: cover;
             border-radius: .625rem;
-            background-image: url(../assets/portrait4.jpg);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
+
         }
 
         .Profile-title {
@@ -357,11 +363,14 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
                 padding: .625rem;
             }
         }
+
+
     }
 
 
 
     .File {
+        width: 100%;
         display: flex;
         flex-flow: column nowrap;
         justify-content: start;
@@ -371,47 +380,52 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
 
         .File-h4 {
             text-transform: uppercase;
-            font-size: .9375rem;
+            font-size: clamp(1.5rem, 2vw, 5rem);
             font-weight: 100;
         }
 
         .Rol-pro {
+            width: 100%;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 1.25rem;
 
             .Main-rol--designer {
                 background-color: #ffffff;
-                padding: .3125rem;
                 border-radius: .3125rem;
+                display: flex;
+                flex-flow: column nowrap;
+                gap: .3125rem;
                 padding: 1.25rem;
 
                 .Rol-h5 {
                     text-transform: uppercase;
-                    font-size: 0.75;
+                    font-size: clamp(1rem, 1.3vw, 2rem);
                     font-weight: 100;
                 }
 
                 .Rol-h6 {
-                    font-size: 1vw;
+                    font-size: clamp(1rem, 1vw, 3rem);
                     font-weight: 600;
                 }
             }
 
             .Main-rol--land {
                 background-color: #ffffff;
-                padding: .3125rem;
                 border-radius: .3125rem;
+                display: flex;
+                flex-flow: column nowrap;
+                gap: .3125rem;
                 padding: 1.25rem;
 
                 .Rol-h5 {
                     text-transform: uppercase;
-                    font-size: 0.75;
+                    font-size: clamp(1rem, 1.3vw, 2rem);
                     font-weight: 100;
                 }
 
                 .Rol-h6 {
-                    font-size: 1vw;
+                    font-size: clamp(1rem, 1vw, 3rem);
                     font-weight: 600;
                 }
             }
@@ -420,20 +434,32 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
                 grid-column: span 2;
                 grid-row: span 2;
                 background-color: #ffffff;
-                padding: .3125rem;
                 border-radius: .3125rem;
+                display: flex;
+                flex-flow: column nowrap;
+                gap: .3125rem;
                 padding: 1.25rem;
 
                 .Rol-h5 {
                     text-transform: uppercase;
-                    font-size: 0.75;
+                    font-size: clamp(1rem, 1.3vw, 2rem);
                     font-weight: 100;
                 }
 
                 .Rol-h6 {
-                    font-size: 1vw;
+                    font-size: clamp(1rem, 1vw, 3rem);
                     font-weight: 600;
                 }
+
+                
+            @media(max-width:800px) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            }
+
+            @media(max-width:800px) {
+                grid-template-columns: 1fr;
             }
 
         }
@@ -447,6 +473,7 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
             gap: 1.25rem;
 
             .Work-product {
+                width: 100%;
                 background-color: #ffffff;
                 display: flex;
                 flex-flow: column nowrap;
@@ -457,29 +484,26 @@ Solo se vería desplegado si estás en el inicio inicio de esta web*/
                 border-radius: .3125rem;
 
                 .Product-h5 {
-                    font-size: 1vw;
-                    font-weight: 600;
+                    text-transform: uppercase;
+                    font-size: clamp(1rem, 1.3vw, 2rem);
+                    font-weight: 100;
                 }
 
                 .Product-p {}
             }
+
+                        @media(max-width:800px) {
+                flex-flow: row wrap;
+            }
         }
+
+
+    }
+
+    @media (max-width:52rem) {
+        flex-flow: row wrap;
     }
 }
-
-
-
-/* Haré más partes del abour que me quedan pendientes, pero no me da tiempo a más :( espero tenerlo pronto */
-
-
-
-
-
-
-
-
-
-
 
 
 .Footer {
